@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>AGECONT | Contabilidade e Estratégia Empresarial</title>
+<meta name="description" content="AGECONT Contabilidade. Soluções contábeis, fiscais e empresariais para negócios que querem evoluir.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #090909;
+    --black-2: #111111;
+    --black-3: #191919;
+    --gold: #c6a15b;
+    --gold-light: #e2c98e;
+    --white: #f5f3ee;
+    --gray: #999894;
+    --line: rgba(255,255,255,.13);
+    --font: 'DM Sans', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* NAVEGAÇÃO */
+
+.header {
+    height: 88px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    background: rgba(9,9,9,.45);
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-symbol {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 21px;
+    font-weight: 700;
+    transform: rotate(45deg);
+}
+
+.logo-symbol span {
+    transform: rotate(-45deg);
+}
+
+.logo-name {
+    font-family: var(--display);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.logo-name small {
+    display: block;
+    font-family: var(--font);
+    color: var(--gold);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    margin-top: 2px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 37px;
+}
+
+.nav a {
+    font-size: 12px;
+    color: #d0cfca;
+    transition: .3s;
+}
+
+.nav a:hover {
+    color: var(--gold-light);
+}
+
+.nav .nav-contact {
+    border: 1px solid var(--gold);
+    padding: 13px 21px;
+    color: var(--gold-light);
+    transition: .3s;
+}
+
+.nav .nav-contact:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: white;
+    border: 0;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 790px;
+    height: 100vh;
+    max-height: 960px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    overflow: hidden;
+    padding-top: 88px;
+}
+
+.hero-left {
+    padding: 100px 0 80px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: var(--display);
+    font-size: clamp(54px, 6.4vw, 91px);
+    line-height: .99;
+    font-weight: 600;
+    letter-spacing: -5px;
+    max-width: 650px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    display: block;
+}
+
+.hero-description {
+    color: #aaa9a4;
+    max-width: 405px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    margin-top: 38px;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #111;
+    padding: 17px 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.btn-text {
+    color: #ddd;
+    font-size: 12px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+.hero-right {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.hero-main-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(.72);
+}
+
+.hero-right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--black) 0%, rgba(9,9,9,.1) 35%, rgba(9,9,9,.1) 100%);
+}
+
+.hero-image-label {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: 11%;
+    background: rgba(9,9,9,.83);
+    border-left: 2px solid var(--gold);
+    padding: 22px 27px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-image-label strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.hero-image-label span {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1px;
+    display: block;
+    margin-top: 6px;
+}
+
+.hero-index {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    top: 14%;
+    color: rgba(255,255,255,.8);
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 3px;
+    writing-mode: vertical-rl;
+}
+
+.hero-bottom {
+    position: absolute;
+    left: 10%;
+    bottom: 35px;
+    z-index: 4;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* FAIXA DE POSICIONAMENTO */
+
+.positioning {
+    background: var(--gold);
+    color: var(--black);
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.positioning strong {
+    font-family: var(--display);
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 600;
+}
+
+.positioning span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* INTRODUÇÃO */
+
+.intro {
+    padding: 145px 10%;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 10%;
+    align-items: start;
+}
+
+.intro-side {
+    padding-top: 15px;
+}
+
+.section-number {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.intro-side p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 270px;
+    margin-top: 25px;
+}
+
+.intro-content h2 {
+    font-family: var(--display);
+    font-size: clamp(34px, 4.4vw, 60px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.intro-content h2 em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.intro-content > p {
+    color: #aaa9a4;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 580px;
+    margin-top: 28px;
+}
+
+/* MOSAICO FOTOGRÁFICO */
+
+.photo-story {
+    padding: 0 7% 130px;
+}
+
+.photo-story-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.photo-story-heading h2 {
+    font-family: var(--display);
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 500;
+    letter-spacing: -2px;
+}
+
+.photo-story-heading p {
+    color: var(--gray);
+    font-size: 12px;
+    max-width: 250px;
+    line-height: 1.8;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1.25fr .8fr .8fr;
+    grid-template-rows: 245px 245px;
+    gap: 13px;
+}
+
+.photo-grid figure {
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.photo-grid figure:first-child {
+    grid-row: span 2;
+}
+
+.photo-grid img {
+    height: 100%;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    filter: brightness(.83);
+}
+
+.photo-grid figure:hover img {
+    transform: scale(1.06);
+}
+
+.photo-grid figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 22px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+    font-family: var(--display);
+    font-size: 17px;
+}
+
+/* SERVIÇOS */
+
+.services {
+    background: #111;
+    padding: 120px 10%;
+}
+
+.services-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 65px;
+}
+
+.services-top h2 {
+    font-family: var(--display);
+    font-size: clamp(39px, 5vw, 66px);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -3px;
+    max-width: 590px;
+}
+
+.services-top h2 span {
+    color: var(--gold);
+}
+
+.services-top p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 270px;
+}
+
+.service-list {
+    border-top: 1px solid var(--line);
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 45px;
+    gap: 20px;
+    align-items: center;
+    padding: 29px 5px;
+    border-bottom: 1px solid var(--line);
+    transition: .3s;
+}
+
+.service-item:hover {
+    padding-left: 20px;
+    background: rgba(198,161,91,.045);
+}
+
+.service-item .number {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 13px;
+}
+
+.service-item h3 {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 500;
+}
+
+.service-item p {
+    font-size: 12px;
+    color: #92918d;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.service-item .arrow {
+    color: var(--gold);
+    font-size: 25px;
+    transition: .3s;
+}
+
+.service-item:hover .arrow {
+    transform: translate(5px,-5px);
+}
+
+/* DESTAQUE COM FOTO */
+
+.feature {
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.feature-image {
+    position: relative;
+    min-height: 610px;
+    overflow: hidden;
+}
+
+.feature-image img {
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    filter: brightness(.8);
+}
+
+.feature-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.35), transparent 65%);
+}
+
+.feature-copy {
+    padding: 90px 12%;
+    background: var(--gold);
+    color: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.feature-copy .eyebrow {
+    color: #3d3322;
+}
+
+.feature-copy .eyebrow::before {
+    background: #3d3322;
+}
+
+.feature-copy h2 {
+    font-family: var(--display);
+    font-size: clamp(39px, 4.5vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    font-weight: 600;
+}
+
+.feature-copy p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 25px;
+    max-width: 420px;
+    color: #342d21;
+}
+
+.feature-copy a {
+    margin-top: 33px;
+    font-size: 12px;
+    font-weight: 700;
+    width: fit-content;
+    border-bottom: 1px solid #332a1c;
+    padding-bottom: 8px;
+}
+
+/* DIFERENCIAIS */
+
+.differentials {
+    padding: 130px 10%;
+}
+
+.differentials-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 65px;
+    gap: 30px;
+}
+
+.differentials-header h2 {
+    font-family: var(--display);
+    font-size: clamp(38px, 4.5vw, 60px);
+    font-weight: 500;
+    letter-spacing: -3px;
+    max-width: 570px;
+}
+
+.differentials-header h2 span {
+    color: var(--gold);
+}
+
+.differentials-header p {
+    max-width: 250px;
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.differentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.differential {
+    padding: 35px 28px 40px 0;
+}
+
+.differential + .differential {
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+}
+
+.differential .symbol {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 27px;
+    margin-bottom: 27px;
+}
+
+.differential h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.differential p {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.9;
+    margin-top: 13px;
+}
+
+/* FOTO PANORÂMICA */
+
+.panorama {
+    height: 530px;
+    position: relative;
+    overflow: hidden;
+}
+
+.panorama img {
+    height: 100%;
+    filter: brightness(.42);
+}
+
+.panorama-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.panorama-content span {
+    color: var(--gold-light);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.panorama-content h2 {
+    font-family: var(--display);
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -3px;
+    max-width: 850px;
+}
+
+.panorama-content p {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 510px;
+    margin-top: 23px;
+}
+
+/* CONTATO */
+
+.contact {
+    padding: 125px 10%;
+    display: grid;
+    grid-template-columns: 1fr .8fr;
+    gap: 10%;
+    align-items: center;
+}
+
+.contact h2 {
+    font-family: var(--display);
+    font-size: clamp(43px, 5.5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -4px;
+    font-weight: 500;
+}
+
+.contact h2 span {
+    color: var(--gold);
+}
+
+.contact p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 420px;
+    margin-top: 25px;
+}
+
+.contact-box {
+    border: 1px solid var(--line);
+    padding: 38px;
+    background: #111;
+}
+
+.contact-box small {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.contact-box h3 {
+    font-family: var(--display);
+    font-size: 25px;
+    font-weight: 500;
+    margin-top: 17px;
+}
+
+.contact-box p {
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.contact-box .btn-gold {
+    margin-top: 27px;
+    width: 100%;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 0;
+}
+
+/* RODAPÉ */
+
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer p {
+    font-size: 10px;
+    color: #777;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    font-size: 10px;
+    color: #aaa;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer .logo-name {
+    font-size: 19px;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-left > * {
+    animation: enter .9s both;
+}
+
+.hero-left .eyebrow { animation-delay: .1s; }
+.hero-left h1 { animation-delay: .25s; }
+.hero-left .hero-description { animation-delay: .4s; }
+.hero-left .hero-actions { animation-delay: .55s; }
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        transform: scale(1.1);
+        opacity: .4;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hero-main-image {
+    animation: imageReveal 1.5s ease both;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1000px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-left {
+        padding-left: 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 6vw, 70px);
+    }
+
+    .intro,
+    .services,
+    .differentials,
+    .contact {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .photo-grid {
+        grid-template-rows: 210px 210px;
+    }
+}
+
+@media (max-width: 760px) {
+    .header {
+        height: 72px;
+        padding: 0 6%;
+    }
+
+    .logo-name {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 71px;
+        left: 0;
+        width: 100%;
+        padding: 25px 7%;
+        background: #101010;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        padding-top: 72px;
+    }
+
+    .hero-left {
+        padding: 90px 7% 65px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 13vw, 82px);
+        letter-spacing: -3px;
+    }
+
+    .hero-right {
+        min-height: 470px;
+    }
+
+    .hero-main-image {
+        object-position: center;
+    }
+
+    .hero-right::before {
+        background: linear-gradient(0deg, rgba(9,9,9,.1), transparent);
+    }
+
+    .hero-index {
+        top: 8%;
+    }
+
+    .hero-bottom {
+        display: none;
+    }
+
+    .positioning {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 7%;
+    }
+
+    .intro {
+        padding: 90px 7%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .intro-side p {
+        margin-top: 15px;
+    }
+
+    .photo-story {
+        padding: 0 6% 90px;
+    }
+
+    .photo-story-heading {
+        display: block;
+    }
+
+    .photo-story-heading p {
+        margin-top: 15px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 340px 190px 190px;
+    }
+
+    .photo-grid figure:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .services {
+        padding: 90px 7%;
+    }
+
+    .services-top {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .services-top p {
+        margin-top: 20px;
+    }
+
+    .service-item {
+        grid-template-columns: 35px 1fr 25px;
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .service-item p {
+        max-width: 300px;
+    }
+
+    .feature {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-image {
+        min-height: 400px;
+    }
+
+    .feature-copy {
+        padding: 75px 8%;
+    }
+
+    .differentials {
+        padding: 90px 7%;
+    }
+
+    .differentials-header {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .differentials-header p {
+        margin-top: 20px;
+    }
+
+    .differentials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .differential {
+        padding: 28px 0;
+    }
+
+    .differential + .differential {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+    }
+
+    .differential .symbol {
+        margin-bottom: 13px;
+    }
+
+    .panorama {
+        height: 460px;
+    }
+
+    .contact {
+        padding: 90px 7%;
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-box {
+        padding: 28px;
+    }
+
+    .footer {
+        padding: 35px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .photo-grid {
+        grid-template-rows: 290px 160px 160px;
+    }
+
+    .hero-right {
+        min-height: 380px;
+    }
+
+    .hero-image-label {
+        right: 5%;
+        bottom: 7%;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="#inicio" class="logo">
+        <div class="logo-symbol"><span>A</span></div>
+        <div class="logo-name">
+            AGECONT
+            <small>CONTABILIDADE</small>
+        </div>
+    </a>
+
+    <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+
+    <nav class="nav">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">A AGECONT</a>
+        <a href="#servicos">Soluções</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato" class="nav-contact">Entre em contato ↗</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO: COMPOSIÇÃO EDITORIAL -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-left">
+            <div class="eyebrow">Contabilidade empresarial</div>
+
+            <h1>
+                Seu negócio.
+                <span>Novas possibilidades.</span>
+            </h1>
+
+            <p class="hero-description">
+                Uma contabilidade preparada para acompanhar a rotina da sua empresa, organizar processos e apoiar decisões importantes.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contato" class="btn-gold">
+                    Conheça a AGECONT <span>↗</span>
+                </a>
+
+                <a href="#servicos" class="btn-text">
+                    Explorar soluções
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <img
+                class="hero-main-image"
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=90"
+                alt="Equipe de profissionais em ambiente empresarial"
+            >
+
+            <div class="hero-index">AGECONT — CONTABILIDADE</div>
+
+            <div class="hero-image-label">
+                <strong>Gestão com visão.</strong>
+                <span>ORGANIZAÇÃO PARA IR MAIS LONGE</span>
+            </div>
+        </div>
+
+        <div class="hero-bottom">Estratégia • Organização • Desenvolvimento</div>
+
+    </section>
+
+    <div class="positioning">
+        <strong>Contabilidade que acompanha a evolução da sua empresa.</strong>
+        <span>AGECONT · Soluções empresariais</span>
+    </div>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="intro reveal" id="sobre">
+
+        <div class="intro-side">
+            <span class="section-number">01 / QUEM SOMOS</span>
+
+            <p>
+                Uma parceria profissional que entende que cada empresa tem sua própria realidade, seus desafios e seus objetivos.
+            </p>
+        </div>
+
+        <div class="intro-content">
+            <h2>
+                Mais do que cumprir obrigações, é preciso ter <em>clareza para conduzir o negócio.</em>
+            </h2>
+
+            <p>
+                A AGECONT oferece suporte contábil para empresas que precisam de organização, acompanhamento e informações confiáveis. Nosso trabalho é contribuir para uma gestão mais estruturada, com atenção às necessidades de cada negócio.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- MOSAICO DE FOTOGRAFIAS -->
+
+    <section class="photo-story reveal">
+
+        <div class="photo-story-heading">
+            <h2>Por trás de toda empresa,<br>existem grandes decisões.</h2>
+
+            <p>
+                Pessoas, planejamento e trabalho diário fazem parte de cada etapa de crescimento.
+            </p>
+        </div>
+
+        <div class="photo-grid">
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1100&q=85"
+                    alt="Empresários reunidos em reunião de negócios"
+                    loading="lazy"
+                >
+                <figcaption>Decisões mais conscientes</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
+                    alt="Empresária trabalhando em escritório"
+                    loading="lazy"
+                >
+                <figcaption>Gestão profissional</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
+                    alt="Empreendedor em ambiente profissional"
+                    loading="lazy"
+                >
+                <figcaption>Novos objetivos</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=85"
+                    alt="Ambiente moderno de trabalho"
+                    loading="lazy"
+                >
+                <figcaption>Estrutura e organização</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=85"
+                    alt="Profissionais trabalhando juntos"
+                    loading="lazy"
+                >
+                <figcaption>Trabalho em conjunto</figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+    <!-- SERVIÇOS: LISTA EDITORIAL, SEM CARDS -->
+
+    <section class="services" id="servicos">
+
+        <div class="services-top reveal">
+            <div>
+                <div class="eyebrow">O que fazemos</div>
+                <h2>
+                    Soluções para<br>
+                    <span>cada etapa</span> da empresa.
+                </h2>
+            </div>
+
+            <p>
+                Um conjunto de serviços contábeis para manter sua empresa organizada e suas obrigações em dia.
+            </p>
+        </div>
+
+        <div class="service-list">
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">01</span>
+                <div>
+                    <h3>Contabilidade</h3>
+                    <p>Escrituração, demonstrações contábeis e acompanhamento das informações patrimoniais da empresa.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">02</span>
+                <div>
+                    <h3>Departamento Fiscal</h3>
+                    <p>Apuração de tributos, obrigações fiscais e suporte às rotinas tributárias do negócio.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">03</span>
+                <div>
+                    <h3>Departamento Pessoal</h3>
+                    <p>Folha de pagamento, admissões, rescisões e rotinas trabalhistas.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">04</span>
+                <div>
+                    <h3>Legalização de Empresas</h3>
+                    <p>Abertura, alteração, regularização e encerramento de empresas.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">05</span>
+                <div>
+                    <h3>Planejamento Tributário</h3>
+                    <p>Análise dos enquadramentos e alternativas tributárias aplicáveis à atividade empresarial.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+            <a href="#contato" class="service-item reveal">
+                <span class="number">06</span>
+                <div>
+                    <h3>Assessoria Empresarial</h3>
+                    <p>Acompanhamento contábil e orientação para apoiar a administração da empresa.</p>
+                </div>
+                <span class="arrow">↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- BLOCO DE IMPACTO -->
+
+    <section class="feature">
+
+        <div class="feature-image">
+            <img
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1300&q=90"
+                alt="Empresários trabalhando em reunião estratégica"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="feature-copy reveal">
+            <div class="eyebrow">Sua empresa em movimento</div>
+
+            <h2>
+                Informação organizada muda a forma de administrar.
+            </h2>
+
+            <p>
+                Ter uma visão mais clara das obrigações, dos números e dos processos permite que o empreendedor dedique mais atenção à condução do negócio.
+            </p>
+
+            <a href="#contato">Converse com a AGECONT ↗</a>
+        </div>
+
+    </section>
+
+    <!-- DIFERENCIAIS -->
+
+    <section class="differentials" id="diferenciais">
+
+        <div class="differentials-header reveal">
+            <div>
+                <div class="eyebrow">Nosso compromisso</div>
+                <h2>
+                    Uma relação profissional baseada em <span>confiança.</span>
+                </h2>
+            </div>
+
+            <p>
+                O atendimento contábil deve fazer sentido na prática e estar conectado à realidade de cada empresa.
+            </p>
+        </div>
+
+        <div class="differentials-grid">
+
+            <article class="differential reveal">
+                <div class="symbol">01.</div>
+                <h3>Atendimento próximo</h3>
+                <p>
+                    Atenção às particularidades de cada empresa, com comunicação objetiva e acompanhamento das demandas.
+                </p>
+            </article>
+
+            <article class="differential reveal">
+                <div class="symbol">02.</div>
+                <h3>Responsabilidade técnica</h3>
+                <p>
+                    Compromisso com a qualidade das informações e com o cumprimento das obrigações contábeis e fiscais.
+                </p>
+            </article>
+
+            <article class="differential reveal">
+                <div class="symbol">03.</div>
+                <h3>Visão empresarial</h3>
+                <p>
+                    Um trabalho que considera não apenas as obrigações, mas também a organização e as necessidades da gestão.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- FOTOGRAFIA PANORÂMICA -->
+
+    <section class="panorama">
+        <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1900&q=90"
+            alt="Escritório empresarial contemporâneo"
+            loading="lazy"
+        >
+
+        <div class="panorama-content">
+            <span>AGECONT CONTABILIDADE</span>
+
+            <h2>
+                Sua empresa merece uma contabilidade à altura dos seus planos.
+            </h2>
+
+            <p>
+                Organização para o presente. Informação para suas decisões. Suporte para os próximos passos.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+
+    <section class="contact" id="contato">
+
+        <div class="reveal">
+            <div class="eyebrow">Vamos conversar?</div>
+
+            <h2>
+                O próximo passo da sua empresa começa com uma <span>boa parceria.</span>
+            </h2>
+
+            <p>
+                Entre em contato com a AGECONT e conheça as soluções contábeis que podem atender às necessidades do seu negócio.
+            </p>
+        </div>
+
+        <div class="contact-box reveal">
+            <small>AGECONT · CONTABILIDADE</small>
+
+            <h3>Vamos falar sobre sua empresa?</h3>
+
+            <p>
+                Solicite um atendimento e converse sobre as necessidades contábeis do seu negócio.
+            </p>
+
+            <button class="btn-gold" onclick="contactWhatsApp()">
+                Solicitar atendimento <span>↗</span>
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <a href="#inicio" class="logo">
+        <div class="logo-symbol"><span>A</span></div>
+        <div class="logo-name">
+            AGECONT
+            <small>CONTABILIDADE</small>
+        </div>
+    </a>
+
+    <p>© <span id="year"></span> AGECONT Contabilidade. Todos os direitos reservados.</p>
+
+    <div class="footer-links">
+        <a href="#sobre">A AGECONT</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+    </div>
+
+</footer>
+
+<script>
+/* MENU MOBILE */
+
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+
+menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    menuToggle.textContent = nav.classList.contains('open') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.textContent = '☰';
+    });
+});
+
+/* ANIMAÇÕES DE ENTRADA */
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+/* ANO AUTOMÁTICO */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* WHATSAPP
+   Insira o número da AGECONT com código do país e DDD.
+   Exemplo: 5511999999999
+*/
+
+const whatsappNumber = "";
+
+function contactWhatsApp() {
+    if (!whatsappNumber) {
+        alert("Configure o número de WhatsApp da AGECONT na variável whatsappNumber, no final do código.");
+        return;
+    }
+
+    const message = encodeURIComponent(
+        "Olá! Gostaria de conhecer os serviços da AGECONT Contabilidade."
+    );
+
+    window.open(
+        `https://wa.me/${whatsappNumber}?text=${message}`,
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
